@@ -1,0 +1,423 @@
+!
+version 15.9
+service timestamps debug datetime msec
+service timestamps log datetime msec
+service password-encryption
+!
+hostname GTD
+!
+boot-start-marker
+boot-end-marker
+!
+!
+enable secret 9 $9$9AEvmf8aR0HEYv$Q6k4dq.wBfRqCRTXOknvpQQ1GBwcFoUy4n2jc9PGwIg
+!
+aaa new-model
+!
+!
+aaa authentication login default local
+aaa authorization console
+aaa authorization exec default local 
+!
+!
+!
+!
+!
+aaa session-id common
+!
+!
+!
+mmi polling-interval 60
+no mmi auto-configure
+no mmi pvc
+mmi snmp-timeout 180
+!
+!
+!
+!
+!
+!
+!
+!
+ip dhcp excluded-address 198.51.100.17
+!
+ip dhcp pool BROADBAND-GTD
+ network 198.51.100.16 255.255.255.240
+ default-router 198.51.100.17 
+!
+!
+!
+no ip domain lookup
+ip domain name gtd.lab
+ip cef
+login block-for 120 attempts 5 within 60
+login on-failure log
+login on-success log
+no ipv6 cef
+!
+multilink bundle-name authenticated
+mpls label protocol ldp
+mpls ldp neighbor 10.255.0.1 password 7 12350107351F08567A7972
+mpls ldp neighbor 10.255.0.3 password 7 04770F162835481C594B53
+mpls ldp session protection
+no mpls ldp advertise-labels
+mpls ldp advertise-labels for LDP-LOOPBACKS
+!
+!
+!
+key chain ISIS-CORE
+ key 1
+  key-string 7 03234F0F250033491C594B53
+!
+!
+username admin privilege 15 secret 9 $9$vHP8XBommqeZh9$7zCjBCu6n8UlBFtxlxv.HLfZlXFNP2rRqoPVPsP2P7E
+username operaciones privilege 15 secret 9 $9$qlg7.qt/0pLD1v$vK3nNJfXRYJCEaaEufrCfYTHPIYKeE.ftX599w7x.Iw
+username soporte privilege 5 secret 9 $9$6/Kfe2nHjjSo9f$BbV2mP7dG7xZYF6A/5qpOXADbE2LXPE1oksLjrBcbaU
+!
+redundancy
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ description RID-LDP-BGP
+ ip address 10.255.0.2 255.255.255.255
+!
+interface GigabitEthernet0/0
+ description INTERNET | INET-GTD-B Gi0/0
+ ip address 198.51.100.5 255.255.255.252
+ ip router isis CORE
+ ip nat inside
+ ip virtual-reassembly in
+ duplex auto
+ speed auto
+ media-type rj45
+ isis network point-to-point 
+ isis authentication mode md5
+ isis authentication key-chain ISIS-CORE
+!
+interface GigabitEthernet0/1
+ description CORE | MPLS-GTD-B Gi0/0
+ ip address 10.100.0.2 255.255.255.252
+ ip router isis CORE
+ duplex auto
+ speed auto
+ media-type rj45
+ mpls ip
+ isis network point-to-point 
+ isis authentication mode md5
+ isis authentication key-chain ISIS-CORE
+!
+interface GigabitEthernet0/2
+ description CORE | MPLS-GTD Gi0/1
+ ip address 10.100.0.5 255.255.255.252
+ ip router isis CORE
+ duplex auto
+ speed auto
+ media-type rj45
+ mpls ip
+ isis network point-to-point 
+ isis authentication mode md5
+ isis authentication key-chain ISIS-CORE
+!
+interface GigabitEthernet0/3
+ description INTERNET | INET-GTD Gi0/1
+ ip address 198.51.100.1 255.255.255.252
+ ip router isis CORE
+ ip nat inside
+ ip virtual-reassembly in
+ duplex auto
+ speed auto
+ media-type rj45
+ isis network point-to-point 
+ isis authentication mode md5
+ isis authentication key-chain ISIS-CORE
+!
+interface GigabitEthernet0/4
+ description BROADBAND | INET-GTD-B01 Gi0/0
+ ip address 198.51.100.17 255.255.255.240
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/5
+ description PEERING | CLARO Gi0/3 AS65100
+ ip address 198.18.0.1 255.255.255.252
+ ip nat inside
+ ip virtual-reassembly in
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/6
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/7
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/8
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/9
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/10
+ description INTERNET REAL | Nube NAT EVE
+ ip address dhcp
+ ip nat outside
+ ip virtual-reassembly in
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/11
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/12
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/13
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/14
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/15
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/15
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/15
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/15
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/15
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/15
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/15
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/15
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/15
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+router isis CORE
+ mpls ldp sync
+ net 49.0001.0102.5500.0002.00
+ is-type level-2-only
+ authentication mode md5 level-2
+ authentication key-chain ISIS-CORE level-2
+ metric-style wide
+ log-adjacency-changes
+ passive-interface Loopback0
+!
+router bgp 65000
+ bgp router-id 10.255.0.2
+ bgp cluster-id 10.255.0.2
+ bgp log-neighbor-changes
+ no bgp default ipv4-unicast
+ no bgp default route-target filter
+ neighbor PE-CLIENTS peer-group
+ neighbor PE-CLIENTS remote-as 65000
+ neighbor PE-CLIENTS password 7 132710022C1800787B767E
+ neighbor PE-CLIENTS update-source Loopback0
+ neighbor INET-CLIENTS peer-group
+ neighbor INET-CLIENTS remote-as 65000
+ neighbor INET-CLIENTS password 7 08034B5E2E0D014542595A
+ neighbor INET-CLIENTS update-source Loopback0
+ neighbor 10.255.0.1 peer-group PE-CLIENTS
+ neighbor 10.255.0.1 description PE MPLS-GTD-B
+ neighbor 10.255.0.3 peer-group PE-CLIENTS
+ neighbor 10.255.0.3 description PE MPLS-GTD
+ neighbor 10.255.0.4 peer-group INET-CLIENTS
+ neighbor 10.255.0.4 description CPE INET-GTD-B
+ neighbor 10.255.0.5 peer-group INET-CLIENTS
+ neighbor 10.255.0.5 description CPE INET-GTD
+ neighbor 198.18.0.2 remote-as 65100
+ neighbor 198.18.0.2 description PEERING CLARO
+ neighbor 198.18.0.2 password 7 0811494B1B3E111331070D162579747A65
+ !
+ address-family ipv4
+  network 198.51.100.16 mask 255.255.255.240
+  neighbor INET-CLIENTS route-reflector-client
+  neighbor INET-CLIENTS next-hop-self
+  neighbor INET-CLIENTS default-originate
+  neighbor 10.255.0.4 activate
+  neighbor 10.255.0.5 activate
+  neighbor 198.18.0.2 activate
+  neighbor 198.18.0.2 default-originate
+ exit-address-family
+ !
+ address-family vpnv4
+  neighbor PE-CLIENTS send-community extended
+  neighbor PE-CLIENTS route-reflector-client
+  neighbor 10.255.0.1 activate
+  neighbor 10.255.0.3 activate
+ exit-address-family
+!
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+ip nat inside source list NAT-INTERNET-LAB interface GigabitEthernet0/10 overload
+ip ssh time-out 60
+ip ssh source-interface Loopback0
+ip ssh version 2
+!
+ip access-list standard ACL-GESTION
+ permit 10.255.0.0 0.0.0.255
+ permit 192.168.52.0 0.0.0.255
+ deny   any log
+ip access-list standard LDP-LOOPBACKS
+ permit 10.255.0.0 0.0.0.255
+ip access-list standard NAT-INTERNET-LAB
+ permit 198.51.100.0 0.0.0.255
+ permit 192.0.2.0 0.0.0.255
+ permit 203.0.113.0 0.0.0.255
+!
+!
+ipv6 ioam timestamp
+!
+!
+mpls ldp router-id Loopback0 force
+!
+!
+!
+control-plane
+!
+privilege exec all level 5 show
+banner exec ^C
++==============================================================+
+|  Usted ha accedido al equipo: GTD                            |
+|  Codigo de servicio: CS-GTD-CORE-0001                        |
+|  Toda actividad en esta sesion es registrada.                |
++==============================================================+
+^C
+banner login ^C
++==============================================================+
+|                                                              |
+|                      ____  _____  ____                       |
+|                     / ___||_   _||  _ \                      |
+|                    | |  _   | |  | | | |                     |
+|                    | |_| |  | |  | |_| |                     |
+|                     \____|  |_|  |____/                      |
+|                                                              |
+|        G T D   -   R E D   D E   T R A N S P O R T E         |
+|                                                              |
+|                     CS: CS-GTD-CORE-0001                     |
+|              Servicio: Core P / Route Reflector              |
++--------------------------------------------------------------+
+|        ACCESO RESTRINGIDO - SOLO PERSONAL AUTORIZADO         |
+|                                                              |
+|     Este equipo pertenece a la red de transporte de GTD.     |
+|      Todo acceso es registrado y monitoreado. El uso no      |
+|     autorizado sera sancionado conforme a la Ley 21.459.     |
+|          Si no esta autorizado, desconectese ahora.          |
++==============================================================+
+^C
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ access-class ACL-GESTION in
+ logging synchronous
+ transport input ssh
+ transport output ssh
+line vty 5 15
+ access-class ACL-GESTION in
+ logging synchronous
+ transport input ssh
+ transport output ssh
+!
+no scheduler allocate
+!
+end

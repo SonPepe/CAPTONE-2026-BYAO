@@ -1,0 +1,237 @@
+!
+version 15.2
+service timestamps debug datetime msec
+service timestamps log datetime msec
+service password-encryption
+service compress-config
+!
+hostname TIS-CORE-02
+!
+boot-start-marker
+boot-end-marker
+!
+!
+enable secret 9 $9$01FYTYfxu.M4ef$bxFoqjUIej1gF1AiyRsj1.SBNgu1MJk87J1NpYUbsDU
+!
+username admin privilege 15 secret 9 $9$04HKraL6v19wE9$Egv8PhafSEwpf6KaNn3XjoVHGlGB66kqGlDbQUhP3no
+username operaciones privilege 15 secret 9 $9$AEeMnSZy3MKsyP$YsE6g749bPLQU70W9pssdxveQtaAMyCevw7pOaRq/xg
+username soporte privilege 5 secret 9 $9$Pn1SgIcSVustq9$r34LfKQfzqPsgrWH.qyg6Is4hA2siN8dFBZt33Pok3g
+aaa new-model
+!
+!
+aaa authentication login default local
+aaa authorization console
+aaa authorization exec default local 
+!
+!
+!
+!
+!
+!
+aaa session-id common
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+ip domain-name banco.lab
+ip cef
+login block-for 120 attempts 5 within 60
+login on-failure log
+login on-success log
+no ipv6 cef
+!
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+spanning-tree vlan 1,100,200-201,600,610,620,630,640,650,670,680 priority 28672
+spanning-tree vlan 690,1001 priority 28672
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!         
+!
+!
+!
+!
+!
+interface Port-channel1
+ description PEER Po1 | TIS-CORE-01
+ switchport trunk allowed vlan 100,200,201,600,610,620,630,640,650,670,680,690
+ switchport trunk allowed vlan add 1001
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface Port-channel20
+ description Po20 | FTG-DC-02 port1-port2
+ switchport trunk allowed vlan 100,200,201,600,610,620,630,640,650,670,680,690
+ switchport trunk allowed vlan add 1001
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface GigabitEthernet0/0
+ description CPE | INET-GTD Gi0/0 (VLAN 200)
+ switchport trunk allowed vlan 200
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ negotiation auto
+ spanning-tree portfast edge trunk
+!
+interface GigabitEthernet0/1
+ description CPE | INET-CLARO Gi0/0 (VLAN 201)
+ switchport trunk allowed vlan 201
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ negotiation auto
+ spanning-tree portfast edge trunk
+!
+interface GigabitEthernet0/2
+ negotiation auto
+!
+interface GigabitEthernet0/3
+ negotiation auto
+!
+interface GigabitEthernet1/0
+ negotiation auto
+!
+interface GigabitEthernet1/1
+ description PEER Po1 | TIS-CORE-01
+ switchport trunk allowed vlan 100,200,201,600,610,620,630,640,650,670,680,690
+ switchport trunk allowed vlan add 1001
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ negotiation auto
+ channel-group 1 mode active
+!
+interface GigabitEthernet1/2
+ description PEER Po1 | TIS-CORE-01
+ switchport trunk allowed vlan 100,200,201,600,610,620,630,640,650,670,680,690
+ switchport trunk allowed vlan add 1001
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ negotiation auto
+ channel-group 1 mode active
+!
+interface GigabitEthernet1/3
+ negotiation auto
+!
+interface GigabitEthernet2/0
+ description Po20 | FTG-DC-02 port1-port2
+ switchport trunk allowed vlan 100,200,201,600,610,620,630,640,650,670,680,690
+ switchport trunk allowed vlan add 1001
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ negotiation auto
+ channel-group 20 mode active
+!
+interface GigabitEthernet2/1
+ description Po20 | FTG-DC-02 port1-port2
+ switchport trunk allowed vlan 100,200,201,600,610,620,630,640,650,670,680,690
+ switchport trunk allowed vlan add 1001
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ negotiation auto
+ channel-group 20 mode active
+!
+interface GigabitEthernet2/2
+ negotiation auto
+!
+interface GigabitEthernet2/3
+ negotiation auto
+!
+interface GigabitEthernet3/0
+ negotiation auto
+!         
+interface GigabitEthernet3/1
+ negotiation auto
+!
+interface GigabitEthernet3/2
+ negotiation auto
+!
+interface GigabitEthernet3/3
+ negotiation auto
+!
+interface Vlan600
+ description MGMT TIS-CORE-02
+ ip address 172.20.60.3 255.255.255.0
+!
+ip default-gateway 172.20.60.1
+ip forward-protocol nd
+!
+no ip http server
+!
+ip ssh time-out 60
+ip ssh version 2
+ip ssh server algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+ip ssh client algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+!         
+ip access-list standard ACL-GESTION
+ permit 10.200.50.0 0.0.0.255
+ permit 172.20.60.0 0.0.0.255
+ permit 192.168.52.0 0.0.0.255
+ deny   any log
+!
+!
+!
+!
+!
+!
+!
+!
+control-plane
+!
+privilege exec all level 5 show
+banner exec ^C
++==============================================================+
+|  Usted ha accedido al equipo: $(hostname)                    |
+|  Toda actividad en esta sesion es registrada.                |
++==============================================================+
+^C
+banner login ^C
++==============================================================+
+|                                                              |
+|               ____   __   __     _       ___                 |
+|              | __ )  \ \ / /    / \     / _ \                |
+|              |  _ \   \ V /    / _ \   | | | |               |
+|              | |_) |   | |    / ___ \  | |_| |               |
+|              |____/    |_|   /_/   \_\  \___/                |
+|                                                              |
+|                      B A N C O   Y A O                       |
+|                                                              |
++--------------------------------------------------------------+
+|        ACCESO RESTRINGIDO - SOLO PERSONAL AUTORIZADO         |
+|                                                              |
+|    Este equipo es propiedad de Banco YAO. Todo acceso es     |
+|     registrado y monitoreado. El uso no autorizado sera      |
+| sancionado conforme a la Ley 21.459 de Delitos Informaticos. |
+|          Si no esta autorizado, desconectese ahora.          |
++==============================================================+
+^C
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ access-class ACL-GESTION in
+ logging synchronous
+ transport input ssh
+ transport output ssh
+line vty 5 15
+ access-class ACL-GESTION in
+ logging synchronous
+ transport input ssh
+ transport output ssh
+!
+!
+end

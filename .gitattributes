@@ -1,0 +1,8 @@
+*.txt  text eol=lf
+*.conf text eol=lf
+*.md   text eol=lf
+*.docx binary
+*.pdf  binary
+*.pptx binary
+*.png  binary
+*.zip  binary

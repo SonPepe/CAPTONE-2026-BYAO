@@ -1,0 +1,273 @@
+!
+version 15.9
+service timestamps debug datetime msec
+service timestamps log datetime msec
+service password-encryption
+!
+hostname INET-CLARO
+!
+boot-start-marker
+boot-end-marker
+!
+!
+enable secret 9 $9$nOpBbH1b.H78C9$We.JAtObbkOaRLvEYp8bhXbgieVN1CH3BQGx4huAfbo
+!
+aaa new-model
+!
+!
+aaa authentication login default local
+aaa authorization console
+aaa authorization exec default local 
+!
+!
+!
+!
+!
+aaa session-id common
+!
+!
+!
+mmi polling-interval 60
+no mmi auto-configure
+no mmi pvc
+mmi snmp-timeout 180
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain lookup
+ip domain name claro.lab
+ip cef
+login block-for 120 attempts 5 within 60
+login on-failure log
+login on-success log
+no ipv6 cef
+!
+multilink bundle-name authenticated
+!
+!
+!
+key chain ISIS-CLARO
+ key 1
+  key-string 7 0802404F1B162618000E5E54787D
+!
+!
+username admin privilege 15 secret 9 $9$4Ahauk8UExmOvP$UK2JWbyEMRPqCjzyJQRuSsNSR0sLzV9oAXm2KlSDRaY
+username operaciones privilege 15 secret 9 $9$7xgL2xl9zfPjvv$XLsA0JFI3rS8WsqN9ZPayFfO6Ml4BsCHxI31YDUloh6
+username soporte privilege 5 secret 9 $9$uz4Z3Nv2qwIrUP$q8PnXbdfA0Qrf2nCOYQVMl8rxMnOGKJ8OWWLerxlQRE
+!
+redundancy
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ description RID-BGP
+ ip address 10.254.0.2 255.255.255.255
+!
+interface GigabitEthernet0/0
+ description CLIENTE | TIS-CORE-02 1/1/2
+ no ip address
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/0.201
+ description CLIENTE BANCO | Internet Dedicado DC - eBGP AS65010
+ encapsulation dot1Q 201
+ ip address 192.0.2.9 255.255.255.252
+!
+interface GigabitEthernet0/1
+ description WAN | CLARO Gi0/2
+ ip address 192.0.2.2 255.255.255.252
+ ip router isis CLARO
+ duplex auto
+ speed auto
+ media-type rj45
+ isis network point-to-point 
+ isis authentication mode md5
+ isis authentication key-chain ISIS-CLARO
+!
+interface GigabitEthernet0/2
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/3
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/4
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/5
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/6
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/7
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/8
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/9
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+router isis CLARO
+ net 49.0002.0102.5400.0002.00
+ is-type level-2-only
+ authentication mode md5 level-2
+ authentication key-chain ISIS-CLARO level-2
+ metric-style wide
+ log-adjacency-changes
+ passive-interface Loopback0
+!
+router bgp 65100
+ bgp router-id 10.254.0.2
+ bgp log-neighbor-changes
+ no bgp default ipv4-unicast
+ neighbor 10.254.0.1 remote-as 65100
+ neighbor 10.254.0.1 description RR CLARO
+ neighbor 10.254.0.1 password 7 123B020731070D162579747A65
+ neighbor 10.254.0.1 update-source Loopback0
+ neighbor 192.0.2.10 remote-as 65010
+ neighbor 192.0.2.10 description CLIENTE BANCO FW-DC
+ neighbor 192.0.2.10 password 7 08034D400A16261B131903567A7972
+ !
+ address-family ipv4
+  network 192.0.2.8 mask 255.255.255.252
+  neighbor 10.254.0.1 activate
+  neighbor 10.254.0.1 next-hop-self
+  neighbor 192.0.2.10 activate
+  neighbor 192.0.2.10 default-originate
+  neighbor 192.0.2.10 prefix-list CLIENTE-BANCO-IN in
+  neighbor 192.0.2.10 route-map SOLO-DEFAULT out
+ exit-address-family
+!
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+ip ssh time-out 60
+ip ssh source-interface Loopback0
+ip ssh version 2
+!
+ip access-list standard ACL-GESTION
+ permit 10.254.0.0 0.0.0.255
+ permit 192.168.52.0 0.0.0.255
+ deny   any log
+!
+!
+!
+ip prefix-list CLIENTE-BANCO-IN seq 10 permit 203.0.113.0/24
+!
+ip prefix-list DEFAULT seq 10 permit 0.0.0.0/0
+ipv6 ioam timestamp
+!
+route-map SOLO-DEFAULT permit 10
+ match ip address prefix-list DEFAULT
+!
+!
+!
+!
+!
+control-plane
+!
+privilege exec all level 5 show
+banner exec ^C
++==============================================================+
+|  Usted ha accedido al equipo: INET-CLARO                     |
+|  Codigo de servicio: CS-CLA-INET-3002                        |
+|  Toda actividad en esta sesion es registrada.                |
++==============================================================+
+^C
+banner login ^C
++==============================================================+
+|                                                              |
+|              ____  _         _     ____    ___               |
+|             / ___|| |       / \   |  _ \  / _ \              |
+|            | |    | |      / _ \  | |_) || | | |             |
+|            | |___ | |___  / ___ \ |  _ < | |_| |             |
+|             \____||_____|/_/   \_\|_| \_\ \___/              |
+|                                                              |
+|      C L A R O   -   R E D   D E   T R A N S P O R T E       |
+|                                                              |
+|                     CS: CS-CLA-INET-3002                     |
+|      Servicio: Internet Dedicado Banco YAO - Datacenter      |
++--------------------------------------------------------------+
+|        ACCESO RESTRINGIDO - SOLO PERSONAL AUTORIZADO         |
+|                                                              |
+|    Este equipo pertenece a la red de transporte de Claro.    |
+|      Todo acceso es registrado y monitoreado. El uso no      |
+|     autorizado sera sancionado conforme a la Ley 21.459.     |
+|          Si no esta autorizado, desconectese ahora.          |
++==============================================================+
+^C
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ access-class ACL-GESTION in
+ logging synchronous
+ transport input ssh
+ transport output ssh
+line vty 5 15
+ access-class ACL-GESTION in
+ logging synchronous
+ transport input ssh
+ transport output ssh
+!
+no scheduler allocate
+!
+end

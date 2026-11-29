@@ -1,0 +1,235 @@
+!
+version 15.2
+service timestamps debug datetime msec
+service timestamps log datetime msec
+service password-encryption
+service compress-config
+!
+hostname CORE-AGG-01
+!
+boot-start-marker
+boot-end-marker
+!
+!
+enable secret 9 $9$IPI/Zt7qV4ZJFv$v62RpqehKEe23q/g2xmczQdqYPZdg90uoAE.wBxIgtE
+!
+username admin privilege 15 secret 9 $9$Foj0EaNVpJ6hBv$MsnHR5cfHwUYqfal5iIhy.gjA7p8dSobZmLcbXeLj22
+username operaciones privilege 15 secret 9 $9$C31w6y9g99pxtf$RDijmu.PcvqSr7HboaMwqavqK/APJUfKVUJA.weiYSY
+username soporte privilege 5 secret 9 $9$efQ8cF5RfLdG4P$8TUPmEyxEWh1sOrFa61PzbM1pwUJpf1//LqicFCL17E
+aaa new-model
+!
+!
+aaa authentication login default local
+aaa authorization console
+aaa authorization exec default local 
+!
+!
+!
+!
+!
+!
+aaa session-id common
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+ip domain-name banco.lab
+ip cef
+login block-for 120 attempts 5 within 60
+login on-failure log
+login on-success log
+no ipv6 cef
+!
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+spanning-tree vlan 1,100,200-201,500,510,520,530,540,550,560,570 priority 24576
+spanning-tree vlan 580 priority 24576
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!         
+!
+!
+!
+!
+!
+interface Port-channel1
+ description PEER Po1 | CORE-AGG-02
+ switchport trunk allowed vlan 100,200,201,500,510,520,530,540,550,560,570,580
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface Port-channel10
+ description Po10 | FTG-BANK port1-port2
+ switchport trunk allowed vlan 100,200,201,500,510,520,530,540,550,560,570,580
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface GigabitEthernet0/0
+ description CPE | MPLS-GTD-B Gi0/1 (VLAN 100)
+ switchport trunk allowed vlan 100
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ negotiation auto
+ spanning-tree portfast edge trunk
+!
+interface GigabitEthernet0/1
+ description CPE | INET-GTD-B Gi0/1 (VLAN 200)
+ switchport trunk allowed vlan 200
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ negotiation auto
+ spanning-tree portfast edge trunk
+!
+interface GigabitEthernet0/2
+ switchport access vlan 510
+ switchport mode access
+ negotiation auto
+ spanning-tree portfast edge
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet0/3
+ negotiation auto
+!
+interface GigabitEthernet1/0
+ negotiation auto
+!         
+interface GigabitEthernet1/1
+ description PEER Po1 | CORE-AGG-02
+ switchport trunk allowed vlan 100,200,201,500,510,520,530,540,550,560,570,580
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ negotiation auto
+ channel-group 1 mode active
+!
+interface GigabitEthernet1/2
+ description PEER Po1 | CORE-AGG-02
+ switchport trunk allowed vlan 100,200,201,500,510,520,530,540,550,560,570,580
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ negotiation auto
+ channel-group 1 mode active
+!
+interface GigabitEthernet1/3
+ negotiation auto
+!
+interface GigabitEthernet2/0
+ description Po10 | FTG-BANK port1-port2
+ switchport trunk allowed vlan 100,200,201,500,510,520,530,540,550,560,570,580
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ negotiation auto
+ channel-group 10 mode active
+!
+interface GigabitEthernet2/1
+ description Po10 | FTG-BANK port1-port2
+ switchport trunk allowed vlan 100,200,201,500,510,520,530,540,550,560,570,580
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ negotiation auto
+ channel-group 10 mode active
+!
+interface GigabitEthernet2/2
+ negotiation auto
+!
+interface GigabitEthernet2/3
+ negotiation auto
+!
+interface GigabitEthernet3/0
+ negotiation auto
+!
+interface GigabitEthernet3/1
+ negotiation auto
+!
+interface GigabitEthernet3/2
+ negotiation auto
+!
+interface GigabitEthernet3/3
+ negotiation auto
+!
+interface Vlan500
+ description MGMT CORE-AGG-01
+ ip address 10.200.50.2 255.255.255.0
+!
+ip default-gateway 10.200.50.1
+ip forward-protocol nd
+!
+no ip http server
+!
+ip ssh time-out 60
+ip ssh version 2
+ip ssh server algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+ip ssh client algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+!
+ip access-list standard ACL-GESTION
+ permit 10.200.50.0 0.0.0.255
+ permit 172.20.60.0 0.0.0.255
+ permit 192.168.52.0 0.0.0.255
+ deny   any log
+!
+!
+!
+!
+!
+!
+!
+!
+control-plane
+!
+privilege exec all level 5 show
+banner exec ^C
++==============================================================+
+|  Usted ha accedido al equipo: $(hostname)                    |
+|  Toda actividad en esta sesion es registrada.                |
++==============================================================+
+^C
+banner login ^C
++==============================================================+
+|                                                              |
+|               ____   __   __     _       ___                 |
+|              | __ )  \ \ / /    / \     / _ \                |
+|              |  _ \   \ V /    / _ \   | | | |               |
+|              | |_) |   | |    / ___ \  | |_| |               |
+|              |____/    |_|   /_/   \_\  \___/                |
+|                                                              |
+|                      B A N C O   Y A O                       |
+|                                                              |
++--------------------------------------------------------------+
+|        ACCESO RESTRINGIDO - SOLO PERSONAL AUTORIZADO         |
+|                                                              |
+|    Este equipo es propiedad de Banco YAO. Todo acceso es     |
+|     registrado y monitoreado. El uso no autorizado sera      |
+| sancionado conforme a la Ley 21.459 de Delitos Informaticos. |
+|          Si no esta autorizado, desconectese ahora.          |
++==============================================================+
+^C
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ access-class ACL-GESTION in
+ logging synchronous
+ transport input ssh
+ transport output ssh
+line vty 5 15
+ access-class ACL-GESTION in
+ logging synchronous
+ transport input ssh
+ transport output ssh
+!
+!
+end

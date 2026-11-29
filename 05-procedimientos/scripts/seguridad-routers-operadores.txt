@@ -1,0 +1,587 @@
+! Script de endurecimiento del acceso administrativo de los routers de los operadores (GTD y Claro).
+! Las contraseñas se reemplazaron por marcadores: defina las suyas antes de aplicar el script.
+!   <clave-admin>   usuarios admin y operaciones, y enable secret
+!   <clave-soporte> usuario soporte (privilegio 5, solo comandos show)
+!==================== GTD ====================
+configure terminal
+ip domain-name gtd.lab
+service password-encryption
+enable algorithm-type scrypt secret <clave-admin>
+username admin privilege 15 algorithm-type scrypt secret <clave-admin>
+username operaciones privilege 15 algorithm-type scrypt secret <clave-admin>
+username soporte privilege 5 algorithm-type scrypt secret <clave-soporte>
+privilege exec all level 5 show
+aaa new-model
+aaa authentication login default local
+aaa authorization exec default local
+aaa authorization console
+crypto key generate rsa general-keys modulus 2048
+ip ssh version 2
+ip ssh time-out 60
+ip ssh authentication-retries 3
+ip ssh source-interface Loopback0
+login block-for 120 attempts 5 within 60
+login on-failure log
+login on-success log
+no ip http server
+no ip http secure-server
+ip access-list standard ACL-GESTION
+ permit 10.255.0.0 0.0.0.255
+ permit 192.168.52.0 0.0.0.255
+ deny any log
+exit
+no banner motd
+no banner incoming
+no banner login
+no banner exec
+banner login ~
++==============================================================+
+|                                                              |
+|                      ____  _____  ____                       |
+|                     / ___||_   _||  _ \                      |
+|                    | |  _   | |  | | | |                     |
+|                    | |_| |  | |  | |_| |                     |
+|                     \____|  |_|  |____/                      |
+|                                                              |
+|        G T D   -   R E D   D E   T R A N S P O R T E         |
+|                                                              |
+|                     CS: CS-GTD-CORE-0001                     |
+|              Servicio: Core P / Route Reflector              |
++--------------------------------------------------------------+
+|        ACCESO RESTRINGIDO - SOLO PERSONAL AUTORIZADO         |
+|                                                              |
+|     Este equipo pertenece a la red de transporte de GTD.     |
+|      Todo acceso es registrado y monitoreado. El uso no      |
+|     autorizado sera sancionado conforme a la Ley 21.459.     |
+|          Si no esta autorizado, desconectese ahora.          |
++==============================================================+
+~
+banner exec ~
++==============================================================+
+|  Usted ha accedido al equipo: GTD                            |
+|  Codigo de servicio: CS-GTD-CORE-0001                        |
+|  Toda actividad en esta sesion es registrada.                |
++==============================================================+
+~
+line con 0
+ exec-timeout 10 0
+ logging synchronous
+line vty 0 15
+ access-class ACL-GESTION in
+ transport input ssh
+ transport output ssh
+ exec-timeout 10 0
+ logging synchronous
+end
+write memory
+
+!==================== MPLS-GTD-B ====================
+configure terminal
+ip domain-name gtd.lab
+service password-encryption
+enable algorithm-type scrypt secret <clave-admin>
+username admin privilege 15 algorithm-type scrypt secret <clave-admin>
+username operaciones privilege 15 algorithm-type scrypt secret <clave-admin>
+username soporte privilege 5 algorithm-type scrypt secret <clave-soporte>
+privilege exec all level 5 show
+aaa new-model
+aaa authentication login default local
+aaa authorization exec default local
+aaa authorization console
+crypto key generate rsa general-keys modulus 2048
+ip ssh version 2
+ip ssh time-out 60
+ip ssh authentication-retries 3
+ip ssh source-interface Loopback0
+login block-for 120 attempts 5 within 60
+login on-failure log
+login on-success log
+no ip http server
+no ip http secure-server
+ip access-list standard ACL-GESTION
+ permit 10.255.0.0 0.0.0.255
+ permit 192.168.52.0 0.0.0.255
+ deny any log
+exit
+no banner motd
+no banner incoming
+no banner login
+no banner exec
+banner login ~
++==============================================================+
+|                                                              |
+|                      ____  _____  ____                       |
+|                     / ___||_   _||  _ \                      |
+|                    | |  _   | |  | | | |                     |
+|                    | |_| |  | |  | |_| |                     |
+|                     \____|  |_|  |____/                      |
+|                                                              |
+|        G T D   -   R E D   D E   T R A N S P O R T E         |
+|                                                              |
+|                     CS: CS-GTD-MPLS-1001                     |
+|         Servicio: MPLS L3VPN Banco YAO - Casa Matriz         |
++--------------------------------------------------------------+
+|        ACCESO RESTRINGIDO - SOLO PERSONAL AUTORIZADO         |
+|                                                              |
+|     Este equipo pertenece a la red de transporte de GTD.     |
+|      Todo acceso es registrado y monitoreado. El uso no      |
+|     autorizado sera sancionado conforme a la Ley 21.459.     |
+|          Si no esta autorizado, desconectese ahora.          |
++==============================================================+
+~
+banner exec ~
++==============================================================+
+|  Usted ha accedido al equipo: MPLS-GTD-B                     |
+|  Codigo de servicio: CS-GTD-MPLS-1001                        |
+|  Toda actividad en esta sesion es registrada.                |
++==============================================================+
+~
+line con 0
+ exec-timeout 10 0
+ logging synchronous
+line vty 0 15
+ access-class ACL-GESTION in
+ transport input ssh
+ transport output ssh
+ exec-timeout 10 0
+ logging synchronous
+end
+write memory
+
+!==================== MPLS-GTD ====================
+configure terminal
+ip domain-name gtd.lab
+service password-encryption
+enable algorithm-type scrypt secret <clave-admin>
+username admin privilege 15 algorithm-type scrypt secret <clave-admin>
+username operaciones privilege 15 algorithm-type scrypt secret <clave-admin>
+username soporte privilege 5 algorithm-type scrypt secret <clave-soporte>
+privilege exec all level 5 show
+aaa new-model
+aaa authentication login default local
+aaa authorization exec default local
+aaa authorization console
+crypto key generate rsa general-keys modulus 2048
+ip ssh version 2
+ip ssh time-out 60
+ip ssh authentication-retries 3
+ip ssh source-interface Loopback0
+login block-for 120 attempts 5 within 60
+login on-failure log
+login on-success log
+no ip http server
+no ip http secure-server
+ip access-list standard ACL-GESTION
+ permit 10.255.0.0 0.0.0.255
+ permit 192.168.52.0 0.0.0.255
+ deny any log
+exit
+no banner motd
+no banner incoming
+no banner login
+no banner exec
+banner login ~
++==============================================================+
+|                                                              |
+|                      ____  _____  ____                       |
+|                     / ___||_   _||  _ \                      |
+|                    | |  _   | |  | | | |                     |
+|                    | |_| |  | |  | |_| |                     |
+|                     \____|  |_|  |____/                      |
+|                                                              |
+|        G T D   -   R E D   D E   T R A N S P O R T E         |
+|                                                              |
+|                     CS: CS-GTD-MPLS-1002                     |
+|         Servicio: MPLS L3VPN Banco YAO - Datacenter          |
++--------------------------------------------------------------+
+|        ACCESO RESTRINGIDO - SOLO PERSONAL AUTORIZADO         |
+|                                                              |
+|     Este equipo pertenece a la red de transporte de GTD.     |
+|      Todo acceso es registrado y monitoreado. El uso no      |
+|     autorizado sera sancionado conforme a la Ley 21.459.     |
+|          Si no esta autorizado, desconectese ahora.          |
++==============================================================+
+~
+banner exec ~
++==============================================================+
+|  Usted ha accedido al equipo: MPLS-GTD                       |
+|  Codigo de servicio: CS-GTD-MPLS-1002                        |
+|  Toda actividad en esta sesion es registrada.                |
++==============================================================+
+~
+line con 0
+ exec-timeout 10 0
+ logging synchronous
+line vty 0 15
+ access-class ACL-GESTION in
+ transport input ssh
+ transport output ssh
+ exec-timeout 10 0
+ logging synchronous
+end
+write memory
+
+!==================== INET-GTD-B ====================
+configure terminal
+ip domain-name gtd.lab
+service password-encryption
+enable algorithm-type scrypt secret <clave-admin>
+username admin privilege 15 algorithm-type scrypt secret <clave-admin>
+username operaciones privilege 15 algorithm-type scrypt secret <clave-admin>
+username soporte privilege 5 algorithm-type scrypt secret <clave-soporte>
+privilege exec all level 5 show
+aaa new-model
+aaa authentication login default local
+aaa authorization exec default local
+aaa authorization console
+crypto key generate rsa general-keys modulus 2048
+ip ssh version 2
+ip ssh time-out 60
+ip ssh authentication-retries 3
+ip ssh source-interface Loopback0
+login block-for 120 attempts 5 within 60
+login on-failure log
+login on-success log
+no ip http server
+no ip http secure-server
+ip access-list standard ACL-GESTION
+ permit 10.255.0.0 0.0.0.255
+ permit 192.168.52.0 0.0.0.255
+ deny any log
+exit
+no banner motd
+no banner incoming
+no banner login
+no banner exec
+banner login ~
++==============================================================+
+|                                                              |
+|                      ____  _____  ____                       |
+|                     / ___||_   _||  _ \                      |
+|                    | |  _   | |  | | | |                     |
+|                    | |_| |  | |  | |_| |                     |
+|                     \____|  |_|  |____/                      |
+|                                                              |
+|        G T D   -   R E D   D E   T R A N S P O R T E         |
+|                                                              |
+|                     CS: CS-GTD-INET-2001                     |
+|     Servicio: Internet Dedicado Banco YAO - Casa Matriz      |
++--------------------------------------------------------------+
+|        ACCESO RESTRINGIDO - SOLO PERSONAL AUTORIZADO         |
+|                                                              |
+|     Este equipo pertenece a la red de transporte de GTD.     |
+|      Todo acceso es registrado y monitoreado. El uso no      |
+|     autorizado sera sancionado conforme a la Ley 21.459.     |
+|          Si no esta autorizado, desconectese ahora.          |
++==============================================================+
+~
+banner exec ~
++==============================================================+
+|  Usted ha accedido al equipo: INET-GTD-B                     |
+|  Codigo de servicio: CS-GTD-INET-2001                        |
+|  Toda actividad en esta sesion es registrada.                |
++==============================================================+
+~
+line con 0
+ exec-timeout 10 0
+ logging synchronous
+line vty 0 15
+ access-class ACL-GESTION in
+ transport input ssh
+ transport output ssh
+ exec-timeout 10 0
+ logging synchronous
+end
+write memory
+
+!==================== INET-GTD ====================
+configure terminal
+ip domain-name gtd.lab
+service password-encryption
+enable algorithm-type scrypt secret <clave-admin>
+username admin privilege 15 algorithm-type scrypt secret <clave-admin>
+username operaciones privilege 15 algorithm-type scrypt secret <clave-admin>
+username soporte privilege 5 algorithm-type scrypt secret <clave-soporte>
+privilege exec all level 5 show
+aaa new-model
+aaa authentication login default local
+aaa authorization exec default local
+aaa authorization console
+crypto key generate rsa general-keys modulus 2048
+ip ssh version 2
+ip ssh time-out 60
+ip ssh authentication-retries 3
+ip ssh source-interface Loopback0
+login block-for 120 attempts 5 within 60
+login on-failure log
+login on-success log
+no ip http server
+no ip http secure-server
+ip access-list standard ACL-GESTION
+ permit 10.255.0.0 0.0.0.255
+ permit 192.168.52.0 0.0.0.255
+ deny any log
+exit
+no banner motd
+no banner incoming
+no banner login
+no banner exec
+banner login ~
++==============================================================+
+|                                                              |
+|                      ____  _____  ____                       |
+|                     / ___||_   _||  _ \                      |
+|                    | |  _   | |  | | | |                     |
+|                    | |_| |  | |  | |_| |                     |
+|                     \____|  |_|  |____/                      |
+|                                                              |
+|        G T D   -   R E D   D E   T R A N S P O R T E         |
+|                                                              |
+|                     CS: CS-GTD-INET-2002                     |
+|      Servicio: Internet Dedicado Banco YAO - Datacenter      |
++--------------------------------------------------------------+
+|        ACCESO RESTRINGIDO - SOLO PERSONAL AUTORIZADO         |
+|                                                              |
+|     Este equipo pertenece a la red de transporte de GTD.     |
+|      Todo acceso es registrado y monitoreado. El uso no      |
+|     autorizado sera sancionado conforme a la Ley 21.459.     |
+|          Si no esta autorizado, desconectese ahora.          |
++==============================================================+
+~
+banner exec ~
++==============================================================+
+|  Usted ha accedido al equipo: INET-GTD                       |
+|  Codigo de servicio: CS-GTD-INET-2002                        |
+|  Toda actividad en esta sesion es registrada.                |
++==============================================================+
+~
+line con 0
+ exec-timeout 10 0
+ logging synchronous
+line vty 0 15
+ access-class ACL-GESTION in
+ transport input ssh
+ transport output ssh
+ exec-timeout 10 0
+ logging synchronous
+end
+write memory
+
+!==================== CLARO ====================
+configure terminal
+ip domain-name claro.lab
+service password-encryption
+enable algorithm-type scrypt secret <clave-admin>
+username admin privilege 15 algorithm-type scrypt secret <clave-admin>
+username operaciones privilege 15 algorithm-type scrypt secret <clave-admin>
+username soporte privilege 5 algorithm-type scrypt secret <clave-soporte>
+privilege exec all level 5 show
+aaa new-model
+aaa authentication login default local
+aaa authorization exec default local
+aaa authorization console
+crypto key generate rsa general-keys modulus 2048
+ip ssh version 2
+ip ssh time-out 60
+ip ssh authentication-retries 3
+ip ssh source-interface Loopback0
+login block-for 120 attempts 5 within 60
+login on-failure log
+login on-success log
+no ip http server
+no ip http secure-server
+ip access-list standard ACL-GESTION
+ permit 10.254.0.0 0.0.0.255
+ permit 192.168.52.0 0.0.0.255
+ deny any log
+exit
+no banner motd
+no banner incoming
+no banner login
+no banner exec
+banner login ~
++==============================================================+
+|                                                              |
+|              ____  _         _     ____    ___               |
+|             / ___|| |       / \   |  _ \  / _ \              |
+|            | |    | |      / _ \  | |_) || | | |             |
+|            | |___ | |___  / ___ \ |  _ < | |_| |             |
+|             \____||_____|/_/   \_\|_| \_\ \___/              |
+|                                                              |
+|      C L A R O   -   R E D   D E   T R A N S P O R T E       |
+|                                                              |
+|                     CS: CS-CLA-CORE-0001                     |
+|                 Servicio: Core / Peering GTD                 |
++--------------------------------------------------------------+
+|        ACCESO RESTRINGIDO - SOLO PERSONAL AUTORIZADO         |
+|                                                              |
+|    Este equipo pertenece a la red de transporte de Claro.    |
+|      Todo acceso es registrado y monitoreado. El uso no      |
+|     autorizado sera sancionado conforme a la Ley 21.459.     |
+|          Si no esta autorizado, desconectese ahora.          |
++==============================================================+
+~
+banner exec ~
++==============================================================+
+|  Usted ha accedido al equipo: CLARO                          |
+|  Codigo de servicio: CS-CLA-CORE-0001                        |
+|  Toda actividad en esta sesion es registrada.                |
++==============================================================+
+~
+line con 0
+ exec-timeout 10 0
+ logging synchronous
+line vty 0 15
+ access-class ACL-GESTION in
+ transport input ssh
+ transport output ssh
+ exec-timeout 10 0
+ logging synchronous
+end
+write memory
+
+!==================== INET-CLARO-B ====================
+configure terminal
+ip domain-name claro.lab
+service password-encryption
+enable algorithm-type scrypt secret <clave-admin>
+username admin privilege 15 algorithm-type scrypt secret <clave-admin>
+username operaciones privilege 15 algorithm-type scrypt secret <clave-admin>
+username soporte privilege 5 algorithm-type scrypt secret <clave-soporte>
+privilege exec all level 5 show
+aaa new-model
+aaa authentication login default local
+aaa authorization exec default local
+aaa authorization console
+crypto key generate rsa general-keys modulus 2048
+ip ssh version 2
+ip ssh time-out 60
+ip ssh authentication-retries 3
+ip ssh source-interface Loopback0
+login block-for 120 attempts 5 within 60
+login on-failure log
+login on-success log
+no ip http server
+no ip http secure-server
+ip access-list standard ACL-GESTION
+ permit 10.254.0.0 0.0.0.255
+ permit 192.168.52.0 0.0.0.255
+ deny any log
+exit
+no banner motd
+no banner incoming
+no banner login
+no banner exec
+banner login ~
++==============================================================+
+|                                                              |
+|              ____  _         _     ____    ___               |
+|             / ___|| |       / \   |  _ \  / _ \              |
+|            | |    | |      / _ \  | |_) || | | |             |
+|            | |___ | |___  / ___ \ |  _ < | |_| |             |
+|             \____||_____|/_/   \_\|_| \_\ \___/              |
+|                                                              |
+|      C L A R O   -   R E D   D E   T R A N S P O R T E       |
+|                                                              |
+|                     CS: CS-CLA-INET-3001                     |
+|     Servicio: Internet Dedicado Banco YAO - Casa Matriz      |
++--------------------------------------------------------------+
+|        ACCESO RESTRINGIDO - SOLO PERSONAL AUTORIZADO         |
+|                                                              |
+|    Este equipo pertenece a la red de transporte de Claro.    |
+|      Todo acceso es registrado y monitoreado. El uso no      |
+|     autorizado sera sancionado conforme a la Ley 21.459.     |
+|          Si no esta autorizado, desconectese ahora.          |
++==============================================================+
+~
+banner exec ~
++==============================================================+
+|  Usted ha accedido al equipo: INET-CLARO-B                   |
+|  Codigo de servicio: CS-CLA-INET-3001                        |
+|  Toda actividad en esta sesion es registrada.                |
++==============================================================+
+~
+line con 0
+ exec-timeout 10 0
+ logging synchronous
+line vty 0 15
+ access-class ACL-GESTION in
+ transport input ssh
+ transport output ssh
+ exec-timeout 10 0
+ logging synchronous
+end
+write memory
+
+!==================== INET-CLARO ====================
+configure terminal
+ip domain-name claro.lab
+service password-encryption
+enable algorithm-type scrypt secret <clave-admin>
+username admin privilege 15 algorithm-type scrypt secret <clave-admin>
+username operaciones privilege 15 algorithm-type scrypt secret <clave-admin>
+username soporte privilege 5 algorithm-type scrypt secret <clave-soporte>
+privilege exec all level 5 show
+aaa new-model
+aaa authentication login default local
+aaa authorization exec default local
+aaa authorization console
+crypto key generate rsa general-keys modulus 2048
+ip ssh version 2
+ip ssh time-out 60
+ip ssh authentication-retries 3
+ip ssh source-interface Loopback0
+login block-for 120 attempts 5 within 60
+login on-failure log
+login on-success log
+no ip http server
+no ip http secure-server
+ip access-list standard ACL-GESTION
+ permit 10.254.0.0 0.0.0.255
+ permit 192.168.52.0 0.0.0.255
+ deny any log
+exit
+no banner motd
+no banner incoming
+no banner login
+no banner exec
+banner login ~
++==============================================================+
+|                                                              |
+|              ____  _         _     ____    ___               |
+|             / ___|| |       / \   |  _ \  / _ \              |
+|            | |    | |      / _ \  | |_) || | | |             |
+|            | |___ | |___  / ___ \ |  _ < | |_| |             |
+|             \____||_____|/_/   \_\|_| \_\ \___/              |
+|                                                              |
+|      C L A R O   -   R E D   D E   T R A N S P O R T E       |
+|                                                              |
+|                     CS: CS-CLA-INET-3002                     |
+|      Servicio: Internet Dedicado Banco YAO - Datacenter      |
++--------------------------------------------------------------+
+|        ACCESO RESTRINGIDO - SOLO PERSONAL AUTORIZADO         |
+|                                                              |
+|    Este equipo pertenece a la red de transporte de Claro.    |
+|      Todo acceso es registrado y monitoreado. El uso no      |
+|     autorizado sera sancionado conforme a la Ley 21.459.     |
+|          Si no esta autorizado, desconectese ahora.          |
++==============================================================+
+~
+banner exec ~
++==============================================================+
+|  Usted ha accedido al equipo: INET-CLARO                     |
+|  Codigo de servicio: CS-CLA-INET-3002                        |
+|  Toda actividad en esta sesion es registrada.                |
++==============================================================+
+~
+line con 0
+ exec-timeout 10 0
+ logging synchronous
+line vty 0 15
+ access-class ACL-GESTION in
+ transport input ssh
+ transport output ssh
+ exec-timeout 10 0
+ logging synchronous
+end
+write memory

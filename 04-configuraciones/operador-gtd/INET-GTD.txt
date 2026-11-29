@@ -1,0 +1,273 @@
+!
+version 15.9
+service timestamps debug datetime msec
+service timestamps log datetime msec
+service password-encryption
+!
+hostname INET-GTD
+!
+boot-start-marker
+boot-end-marker
+!
+!
+enable secret 9 $9$aIFLEIKC0sH/if$/onVkgbVexC68ryefsNjH/JflTC3z2Uo2t6piyAH7s6
+!
+aaa new-model
+!
+!
+aaa authentication login default local
+aaa authorization console
+aaa authorization exec default local 
+!
+!
+!
+!
+!
+aaa session-id common
+!
+!
+!
+mmi polling-interval 60
+no mmi auto-configure
+no mmi pvc
+mmi snmp-timeout 180
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!         
+!
+no ip domain lookup
+ip domain name gtd.lab
+ip cef
+login block-for 120 attempts 5 within 60
+login on-failure log
+login on-success log
+no ipv6 cef
+!
+multilink bundle-name authenticated
+!
+!
+!
+key chain ISIS-CORE
+ key 1
+  key-string 7 112E0D01341D1909567A7972
+!
+!
+username admin privilege 15 secret 9 $9$JzqiBA2o9./nDv$9l.O7aYnVsL4ToYXBdqVVRvgHGMYEAalSV4uKl14P6k
+username operaciones privilege 15 secret 9 $9$9SEIKIVQ2JxbHf$bxo2HZPQnE3MIEAO06Qh4jrPpYmKiXLzRHKFjZqdDlw
+username soporte privilege 5 secret 9 $9$ikyo2U2pjFL7V9$L2jhm69.nyTuo5FJ0gc3QLDeQIv7tWbRLQ1pMIbC7iQ
+!
+redundancy
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ description RID-BGP
+ ip address 10.255.0.5 255.255.255.255
+!
+interface GigabitEthernet0/0
+ description CLIENTE | SW-INET01 Gi3/1
+ no ip address
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/0.200
+ description CLIENTE BANCO | Internet Dedicado DC - eBGP AS65010
+ encapsulation dot1Q 200
+ ip address 198.51.100.9 255.255.255.252
+!
+interface GigabitEthernet0/1
+ description WAN | GTD Gi0/3
+ ip address 198.51.100.2 255.255.255.252
+ ip router isis CORE
+ duplex auto
+ speed auto
+ media-type rj45
+ isis network point-to-point 
+ isis authentication mode md5
+ isis authentication key-chain ISIS-CORE
+!
+interface GigabitEthernet0/2
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/3
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/4
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/5
+ no ip address
+ shutdown 
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/6
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/7
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/8
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/9
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+router isis CORE
+ net 49.0001.0102.5500.0005.00
+ is-type level-2-only
+ authentication mode md5 level-2
+ authentication key-chain ISIS-CORE level-2
+ metric-style wide
+ log-adjacency-changes
+ passive-interface Loopback0
+!
+router bgp 65000
+ bgp router-id 10.255.0.5
+ bgp log-neighbor-changes
+ no bgp default ipv4-unicast
+ neighbor 10.255.0.2 remote-as 65000
+ neighbor 10.255.0.2 description RR GTD
+ neighbor 10.255.0.2 password 7 013101147C1F025D711E18
+ neighbor 10.255.0.2 update-source Loopback0
+ neighbor 198.51.100.10 remote-as 65010
+ neighbor 198.51.100.10 description CLIENTE BANCO FW-DC
+ neighbor 198.51.100.10 password 7 1327161C0803233E2F76786163
+ !
+ address-family ipv4
+  network 198.51.100.8 mask 255.255.255.252
+  neighbor 10.255.0.2 activate
+  neighbor 10.255.0.2 next-hop-self
+  neighbor 198.51.100.10 activate
+  neighbor 198.51.100.10 default-originate
+  neighbor 198.51.100.10 prefix-list CLIENTE-BANCO-IN in
+  neighbor 198.51.100.10 route-map SOLO-DEFAULT out
+ exit-address-family
+!
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+ip ssh time-out 60
+ip ssh source-interface Loopback0
+ip ssh version 2
+!
+ip access-list standard ACL-GESTION
+ permit 10.255.0.0 0.0.0.255
+ permit 192.168.52.0 0.0.0.255
+ deny   any log
+!
+!
+!
+ip prefix-list CLIENTE-BANCO-IN seq 10 permit 203.0.113.0/24
+!
+ip prefix-list DEFAULT seq 10 permit 0.0.0.0/0
+ipv6 ioam timestamp
+!
+route-map SOLO-DEFAULT permit 10
+ match ip address prefix-list DEFAULT
+!
+!
+!
+!
+!
+control-plane
+!
+privilege exec all level 5 show
+banner exec ^C
++==============================================================+
+|  Usted ha accedido al equipo: INET-GTD                       |
+|  Codigo de servicio: CS-GTD-INET-2002                        |
+|  Toda actividad en esta sesion es registrada.                |
++==============================================================+
+^C
+banner login ^C
++==============================================================+
+|                                                              |
+|                      ____  _____  ____                       |
+|                     / ___||_   _||  _ \                      |
+|                    | |  _   | |  | | | |                     |
+|                    | |_| |  | |  | |_| |                     |
+|                     \____|  |_|  |____/                      |
+|                                                              |
+|        G T D   -   R E D   D E   T R A N S P O R T E         |
+|                                                              |
+|                     CS: CS-GTD-INET-2002                     |
+|      Servicio: Internet Dedicado Banco YAO - Datacenter      |
++--------------------------------------------------------------+
+|        ACCESO RESTRINGIDO - SOLO PERSONAL AUTORIZADO         |
+|                                                              |
+|     Este equipo pertenece a la red de transporte de GTD.     |
+|      Todo acceso es registrado y monitoreado. El uso no      |
+|     autorizado sera sancionado conforme a la Ley 21.459.     |
+|          Si no esta autorizado, desconectese ahora.          |
++==============================================================+
+^C
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ access-class ACL-GESTION in
+ logging synchronous
+ transport input ssh
+ transport output ssh
+line vty 5 15
+ access-class ACL-GESTION in
+ logging synchronous
+ transport input ssh
+ transport output ssh
+!         
+no scheduler allocate
+!
+end

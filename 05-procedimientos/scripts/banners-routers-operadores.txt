@@ -1,0 +1,304 @@
+! Banners legales y de identificación de los routers de los operadores, con su código de servicio (CS).
+!==================== GTD ====================
+configure terminal
+no banner motd
+no banner incoming
+no banner login
+no banner exec
+banner login ~
++==============================================================+
+|                                                              |
+|                      ____  _____  ____                       |
+|                     / ___||_   _||  _ \                      |
+|                    | |  _   | |  | | | |                     |
+|                    | |_| |  | |  | |_| |                     |
+|                     \____|  |_|  |____/                      |
+|                                                              |
+|        G T D   -   R E D   D E   T R A N S P O R T E         |
+|                                                              |
+|                     CS: CS-GTD-CORE-0001                     |
+|              Servicio: Core P / Route Reflector              |
++--------------------------------------------------------------+
+|        ACCESO RESTRINGIDO - SOLO PERSONAL AUTORIZADO         |
+|                                                              |
+|     Este equipo pertenece a la red de transporte de GTD.     |
+|      Todo acceso es registrado y monitoreado. El uso no      |
+|     autorizado sera sancionado conforme a la Ley 21.459.     |
+|          Si no esta autorizado, desconectese ahora.          |
++==============================================================+
+~
+banner exec ~
++==============================================================+
+|  Usted ha accedido al equipo: GTD                            |
+|  Codigo de servicio: CS-GTD-CORE-0001                        |
+|  Toda actividad en esta sesion es registrada.                |
++==============================================================+
+~
+end
+write memory
+
+!==================== MPLS-GTD-B ====================
+configure terminal
+no banner motd
+no banner incoming
+no banner login
+no banner exec
+banner login ~
++==============================================================+
+|                                                              |
+|                      ____  _____  ____                       |
+|                     / ___||_   _||  _ \                      |
+|                    | |  _   | |  | | | |                     |
+|                    | |_| |  | |  | |_| |                     |
+|                     \____|  |_|  |____/                      |
+|                                                              |
+|        G T D   -   R E D   D E   T R A N S P O R T E         |
+|                                                              |
+|                     CS: CS-GTD-MPLS-1001                     |
+|         Servicio: MPLS L3VPN Banco YAO - Casa Matriz         |
++--------------------------------------------------------------+
+|        ACCESO RESTRINGIDO - SOLO PERSONAL AUTORIZADO         |
+|                                                              |
+|     Este equipo pertenece a la red de transporte de GTD.     |
+|      Todo acceso es registrado y monitoreado. El uso no      |
+|     autorizado sera sancionado conforme a la Ley 21.459.     |
+|          Si no esta autorizado, desconectese ahora.          |
++==============================================================+
+~
+banner exec ~
++==============================================================+
+|  Usted ha accedido al equipo: MPLS-GTD-B                     |
+|  Codigo de servicio: CS-GTD-MPLS-1001                        |
+|  Toda actividad en esta sesion es registrada.                |
++==============================================================+
+~
+end
+write memory
+
+!==================== MPLS-GTD ====================
+configure terminal
+no banner motd
+no banner incoming
+no banner login
+no banner exec
+banner login ~
++==============================================================+
+|                                                              |
+|                      ____  _____  ____                       |
+|                     / ___||_   _||  _ \                      |
+|                    | |  _   | |  | | | |                     |
+|                    | |_| |  | |  | |_| |                     |
+|                     \____|  |_|  |____/                      |
+|                                                              |
+|        G T D   -   R E D   D E   T R A N S P O R T E         |
+|                                                              |
+|                     CS: CS-GTD-MPLS-1002                     |
+|         Servicio: MPLS L3VPN Banco YAO - Datacenter          |
++--------------------------------------------------------------+
+|        ACCESO RESTRINGIDO - SOLO PERSONAL AUTORIZADO         |
+|                                                              |
+|     Este equipo pertenece a la red de transporte de GTD.     |
+|      Todo acceso es registrado y monitoreado. El uso no      |
+|     autorizado sera sancionado conforme a la Ley 21.459.     |
+|          Si no esta autorizado, desconectese ahora.          |
++==============================================================+
+~
+banner exec ~
++==============================================================+
+|  Usted ha accedido al equipo: MPLS-GTD                       |
+|  Codigo de servicio: CS-GTD-MPLS-1002                        |
+|  Toda actividad en esta sesion es registrada.                |
++==============================================================+
+~
+end
+write memory
+
+!==================== INET-GTD-B ====================
+configure terminal
+no banner motd
+no banner incoming
+no banner login
+no banner exec
+banner login ~
++==============================================================+
+|                                                              |
+|                      ____  _____  ____                       |
+|                     / ___||_   _||  _ \                      |
+|                    | |  _   | |  | | | |                     |
+|                    | |_| |  | |  | |_| |                     |
+|                     \____|  |_|  |____/                      |
+|                                                              |
+|        G T D   -   R E D   D E   T R A N S P O R T E         |
+|                                                              |
+|                     CS: CS-GTD-INET-2001                     |
+|     Servicio: Internet Dedicado Banco YAO - Casa Matriz      |
++--------------------------------------------------------------+
+|        ACCESO RESTRINGIDO - SOLO PERSONAL AUTORIZADO         |
+|                                                              |
+|     Este equipo pertenece a la red de transporte de GTD.     |
+|      Todo acceso es registrado y monitoreado. El uso no      |
+|     autorizado sera sancionado conforme a la Ley 21.459.     |
+|          Si no esta autorizado, desconectese ahora.          |
++==============================================================+
+~
+banner exec ~
++==============================================================+
+|  Usted ha accedido al equipo: INET-GTD-B                     |
+|  Codigo de servicio: CS-GTD-INET-2001                        |
+|  Toda actividad en esta sesion es registrada.                |
++==============================================================+
+~
+end
+write memory
+
+!==================== INET-GTD ====================
+configure terminal
+no banner motd
+no banner incoming
+no banner login
+no banner exec
+banner login ~
++==============================================================+
+|                                                              |
+|                      ____  _____  ____                       |
+|                     / ___||_   _||  _ \                      |
+|                    | |  _   | |  | | | |                     |
+|                    | |_| |  | |  | |_| |                     |
+|                     \____|  |_|  |____/                      |
+|                                                              |
+|        G T D   -   R E D   D E   T R A N S P O R T E         |
+|                                                              |
+|                     CS: CS-GTD-INET-2002                     |
+|      Servicio: Internet Dedicado Banco YAO - Datacenter      |
++--------------------------------------------------------------+
+|        ACCESO RESTRINGIDO - SOLO PERSONAL AUTORIZADO         |
+|                                                              |
+|     Este equipo pertenece a la red de transporte de GTD.     |
+|      Todo acceso es registrado y monitoreado. El uso no      |
+|     autorizado sera sancionado conforme a la Ley 21.459.     |
+|          Si no esta autorizado, desconectese ahora.          |
++==============================================================+
+~
+banner exec ~
++==============================================================+
+|  Usted ha accedido al equipo: INET-GTD                       |
+|  Codigo de servicio: CS-GTD-INET-2002                        |
+|  Toda actividad en esta sesion es registrada.                |
++==============================================================+
+~
+end
+write memory
+
+!==================== CLARO ====================
+configure terminal
+no banner motd
+no banner incoming
+no banner login
+no banner exec
+banner login ~
++==============================================================+
+|                                                              |
+|              ____  _         _     ____    ___               |
+|             / ___|| |       / \   |  _ \  / _ \              |
+|            | |    | |      / _ \  | |_) || | | |             |
+|            | |___ | |___  / ___ \ |  _ < | |_| |             |
+|             \____||_____|/_/   \_\|_| \_\ \___/              |
+|                                                              |
+|      C L A R O   -   R E D   D E   T R A N S P O R T E       |
+|                                                              |
+|                     CS: CS-CLA-CORE-0001                     |
+|                 Servicio: Core / Peering GTD                 |
++--------------------------------------------------------------+
+|        ACCESO RESTRINGIDO - SOLO PERSONAL AUTORIZADO         |
+|                                                              |
+|    Este equipo pertenece a la red de transporte de Claro.    |
+|      Todo acceso es registrado y monitoreado. El uso no      |
+|     autorizado sera sancionado conforme a la Ley 21.459.     |
+|          Si no esta autorizado, desconectese ahora.          |
++==============================================================+
+~
+banner exec ~
++==============================================================+
+|  Usted ha accedido al equipo: CLARO                          |
+|  Codigo de servicio: CS-CLA-CORE-0001                        |
+|  Toda actividad en esta sesion es registrada.                |
++==============================================================+
+~
+end
+write memory
+
+!==================== INET-CLARO-B ====================
+configure terminal
+no banner motd
+no banner incoming
+no banner login
+no banner exec
+banner login ~
++==============================================================+
+|                                                              |
+|              ____  _         _     ____    ___               |
+|             / ___|| |       / \   |  _ \  / _ \              |
+|            | |    | |      / _ \  | |_) || | | |             |
+|            | |___ | |___  / ___ \ |  _ < | |_| |             |
+|             \____||_____|/_/   \_\|_| \_\ \___/              |
+|                                                              |
+|      C L A R O   -   R E D   D E   T R A N S P O R T E       |
+|                                                              |
+|                     CS: CS-CLA-INET-3001                     |
+|     Servicio: Internet Dedicado Banco YAO - Casa Matriz      |
++--------------------------------------------------------------+
+|        ACCESO RESTRINGIDO - SOLO PERSONAL AUTORIZADO         |
+|                                                              |
+|    Este equipo pertenece a la red de transporte de Claro.    |
+|      Todo acceso es registrado y monitoreado. El uso no      |
+|     autorizado sera sancionado conforme a la Ley 21.459.     |
+|          Si no esta autorizado, desconectese ahora.          |
++==============================================================+
+~
+banner exec ~
++==============================================================+
+|  Usted ha accedido al equipo: INET-CLARO-B                   |
+|  Codigo de servicio: CS-CLA-INET-3001                        |
+|  Toda actividad en esta sesion es registrada.                |
++==============================================================+
+~
+end
+write memory
+
+!==================== INET-CLARO ====================
+configure terminal
+no banner motd
+no banner incoming
+no banner login
+no banner exec
+banner login ~
++==============================================================+
+|                                                              |
+|              ____  _         _     ____    ___               |
+|             / ___|| |       / \   |  _ \  / _ \              |
+|            | |    | |      / _ \  | |_) || | | |             |
+|            | |___ | |___  / ___ \ |  _ < | |_| |             |
+|             \____||_____|/_/   \_\|_| \_\ \___/              |
+|                                                              |
+|      C L A R O   -   R E D   D E   T R A N S P O R T E       |
+|                                                              |
+|                     CS: CS-CLA-INET-3002                     |
+|      Servicio: Internet Dedicado Banco YAO - Datacenter      |
++--------------------------------------------------------------+
+|        ACCESO RESTRINGIDO - SOLO PERSONAL AUTORIZADO         |
+|                                                              |
+|    Este equipo pertenece a la red de transporte de Claro.    |
+|      Todo acceso es registrado y monitoreado. El uso no      |
+|     autorizado sera sancionado conforme a la Ley 21.459.     |
+|          Si no esta autorizado, desconectese ahora.          |
++==============================================================+
+~
+banner exec ~
++==============================================================+
+|  Usted ha accedido al equipo: INET-CLARO                     |
+|  Codigo de servicio: CS-CLA-INET-3002                        |
+|  Toda actividad en esta sesion es registrada.                |
++==============================================================+
+~
+end
+write memory

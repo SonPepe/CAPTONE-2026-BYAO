@@ -1,0 +1,258 @@
+!
+version 15.9
+service timestamps debug datetime msec
+service timestamps log datetime msec
+service password-encryption
+!
+hostname INET-GTD-B
+!
+boot-start-marker
+boot-end-marker
+!
+!
+enable secret 9 $9$8/3iJbwT9WJAdv$NZPq63lNGQt2Vaca89rRAGuZfi63Baf8A0f8xhG/Cok
+!
+aaa new-model
+!
+!
+aaa authentication login default local
+aaa authorization console
+aaa authorization exec default local 
+!
+!
+!
+!
+!
+aaa session-id common
+!
+!
+!
+mmi polling-interval 60
+no mmi auto-configure
+no mmi pvc
+mmi snmp-timeout 180
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain lookup
+ip domain name gtd.lab
+ip cef
+login block-for 120 attempts 5 within 60
+login on-failure log
+login on-success log
+no ipv6 cef
+!
+multilink bundle-name authenticated
+!
+!
+!
+key chain ISIS-CORE
+ key 1
+  key-string 7 072835486D060B004542595A
+!
+!
+username admin privilege 15 secret 9 $9$VZws5bFz9yu5/v$hJeqgcx3Mg71SI8yaqkFRnJ3.clyRyrYAR9rN0/mAH6
+username operaciones privilege 15 secret 9 $9$FYM4zAhNR.Otrf$O8PIPNI7zvvnMBYHLsH8fd4jVP616T/48DNPwFNp1oY
+username soporte privilege 5 secret 9 $9$6dMtPFtU2f6qYf$0Yzk7uMVMfGtHSrz569ZP.lno4v8IOFsrNUgagaFUKI
+!
+redundancy
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ description RID-BGP
+ ip address 10.255.0.4 255.255.255.255
+!
+interface GigabitEthernet0/0
+ description WAN | GTD Gi0/0
+ ip address 198.51.100.6 255.255.255.252
+ ip router isis CORE
+ duplex auto
+ speed auto
+ media-type rj45
+ isis network point-to-point 
+ isis authentication mode md5
+ isis authentication key-chain ISIS-CORE
+!
+interface GigabitEthernet0/1
+ description CLIENTE | AGG-01_BANK Gi0/1
+ no ip address
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/1.200
+ description CLIENTE BANCO | Internet Dedicado Casa Matriz
+ encapsulation dot1Q 200
+ ip address 198.51.100.13 255.255.255.252
+!
+interface GigabitEthernet0/2
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/3
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/4
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/5
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/6
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/7
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/8
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/9
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+router isis CORE
+ net 49.0001.0102.5500.0004.00
+ is-type level-2-only
+ authentication mode md5 level-2
+ authentication key-chain ISIS-CORE level-2
+ metric-style wide
+ log-adjacency-changes
+ passive-interface Loopback0
+!
+router bgp 65000
+ bgp router-id 10.255.0.4
+ bgp log-neighbor-changes
+ no bgp default ipv4-unicast
+ neighbor 10.255.0.2 remote-as 65000
+ neighbor 10.255.0.2 description RR GTD
+ neighbor 10.255.0.2 password 7 096E49193E1113405B5E52
+ neighbor 10.255.0.2 update-source Loopback0
+ !
+ address-family ipv4
+  network 198.51.100.12 mask 255.255.255.252
+  neighbor 10.255.0.2 activate
+ exit-address-family
+!
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+ip ssh time-out 60
+ip ssh source-interface Loopback0
+ip ssh version 2
+!
+ip access-list standard ACL-GESTION
+ permit 10.255.0.0 0.0.0.255
+ permit 192.168.52.0 0.0.0.255
+ deny   any log
+!
+!
+ipv6 ioam timestamp
+!
+!
+!
+!
+!
+control-plane
+!
+privilege exec all level 5 show
+banner exec ^C
++==============================================================+
+|  Usted ha accedido al equipo: INET-GTD-B                     |
+|  Codigo de servicio: CS-GTD-INET-2001                        |
+|  Toda actividad en esta sesion es registrada.                |
++==============================================================+
+^C
+banner login ^C
++==============================================================+
+|                                                              |
+|                      ____  _____  ____                       |
+|                     / ___||_   _||  _ \                      |
+|                    | |  _   | |  | | | |                     |
+|                    | |_| |  | |  | |_| |                     |
+|                     \____|  |_|  |____/                      |
+|                                                              |
+|        G T D   -   R E D   D E   T R A N S P O R T E         |
+|                                                              |
+|                     CS: CS-GTD-INET-2001                     |
+|     Servicio: Internet Dedicado Banco YAO - Casa Matriz      |
++--------------------------------------------------------------+
+|        ACCESO RESTRINGIDO - SOLO PERSONAL AUTORIZADO         |
+|                                                              |
+|     Este equipo pertenece a la red de transporte de GTD.     |
+|      Todo acceso es registrado y monitoreado. El uso no      |
+|     autorizado sera sancionado conforme a la Ley 21.459.     |
+|          Si no esta autorizado, desconectese ahora.          |
++==============================================================+
+^C
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ access-class ACL-GESTION in
+ logging synchronous
+ transport input ssh
+ transport output ssh
+line vty 5 15
+ access-class ACL-GESTION in
+ logging synchronous
+ transport input ssh
+ transport output ssh
+!
+no scheduler allocate
+!
+end

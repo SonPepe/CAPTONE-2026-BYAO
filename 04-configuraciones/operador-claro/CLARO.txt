@@ -1,0 +1,282 @@
+!
+version 15.9
+service timestamps debug datetime msec
+service timestamps log datetime msec
+service password-encryption
+!
+hostname CLARO
+!
+boot-start-marker
+boot-end-marker
+!
+!
+enable secret 9 $9$5/SeiumBOieZ2v$9uuH5fSyOfuelfFG9IAoO3JJRqy9cB63prpMA0xztaE
+!
+aaa new-model
+!
+!
+aaa authentication login default local
+aaa authorization console
+aaa authorization exec default local 
+!
+!
+!
+!
+!
+aaa session-id common
+!
+!
+!
+mmi polling-interval 60
+no mmi auto-configure
+no mmi pvc
+mmi snmp-timeout 180
+!
+!
+!
+!
+!
+!
+!
+!
+ip dhcp excluded-address 192.0.2.17
+ip dhcp excluded-address 192.0.2.33
+!
+ip dhcp pool BROADBAND-CLARO
+ network 192.0.2.16 255.255.255.240
+ default-router 192.0.2.17 
+!
+ip dhcp pool BROADBAND-CLARO-B02
+ network 192.0.2.32 255.255.255.240
+ default-router 192.0.2.33 
+ dns-server 8.8.8.8 
+!
+!
+!
+no ip domain lookup
+ip domain name claro.lab
+ip cef
+login block-for 120 attempts 5 within 60
+login on-failure log
+login on-success log
+no ipv6 cef
+!
+multilink bundle-name authenticated
+!
+!         
+!
+key chain ISIS-CLARO
+ key 1
+  key-string 7 047807071D2E6F411B1C5747405D
+!
+!
+username admin privilege 15 secret 9 $9$e3BdhkBqcP7PeP$u00I4fHWNzgSSfgC6WPIsPHY5PE11SXVom.yfpnldN6
+username operaciones privilege 15 secret 9 $9$ByCvq/KitDmxV9$rjJ/grE7yhgnw63x7CufJHoRX6EMN2Ouuc9l0BGZ8aY
+username soporte privilege 5 secret 9 $9$a5neIqnxg9MNs9$2r0nCjW8UzoT5Cj9.27X7SqHxZSxTXgesyzjlX.csik
+!
+redundancy
+!
+!
+! 
+!
+!
+!
+!
+!
+!         
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ description RID-BGP
+ ip address 10.254.0.1 255.255.255.255
+!
+interface GigabitEthernet0/0
+ description INTERNET | INET-CLARO-B Gi0/0
+ ip address 192.0.2.5 255.255.255.252
+ ip router isis CLARO
+ duplex auto
+ speed auto
+ media-type rj45
+ isis network point-to-point 
+ isis authentication mode md5
+ isis authentication key-chain ISIS-CLARO
+!
+interface GigabitEthernet0/1
+ description BROADBAND | INET-CLARO-B01 Gi0/0
+ ip address 192.0.2.17 255.255.255.240
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/2
+ description INTERNET | INET-CLARO Gi0/1
+ ip address 192.0.2.1 255.255.255.252
+ ip router isis CLARO
+ duplex auto
+ speed auto
+ media-type rj45
+ isis network point-to-point 
+ isis authentication mode md5
+ isis authentication key-chain ISIS-CLARO
+!
+interface GigabitEthernet0/3
+ description PEERING | GTD Gi0/5 AS65000
+ ip address 198.18.0.2 255.255.255.252
+ duplex auto
+ speed auto
+ media-type rj45
+!         
+interface GigabitEthernet0/4
+ description BROADBAND | FTG-BRANCH_02 port1 (bridge)
+ ip address 192.0.2.33 255.255.255.240
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/5
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/6
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/7
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/8
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/9
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+router isis CLARO
+ net 49.0002.0102.5400.0001.00
+ is-type level-2-only
+ authentication mode md5 level-2
+ authentication key-chain ISIS-CLARO level-2
+ metric-style wide
+ log-adjacency-changes
+ passive-interface Loopback0
+!
+router bgp 65100
+ bgp router-id 10.254.0.1
+ bgp cluster-id 10.254.0.1
+ bgp log-neighbor-changes
+ no bgp default ipv4-unicast
+ neighbor INET-CLIENTS peer-group
+ neighbor INET-CLIENTS remote-as 65100
+ neighbor INET-CLIENTS password 7 096E49193A091600045E54787D
+ neighbor INET-CLIENTS update-source Loopback0
+ neighbor 10.254.0.2 peer-group INET-CLIENTS
+ neighbor 10.254.0.2 description CPE INET-CLARO
+ neighbor 10.254.0.3 peer-group INET-CLIENTS
+ neighbor 10.254.0.3 description CPE INET-CLARO-B
+ neighbor 198.18.0.1 remote-as 65000
+ neighbor 198.18.0.1 description PEERING GTD
+ neighbor 198.18.0.1 password 7 15220E09160D3F200B3F34301C55465157
+ !
+ address-family ipv4
+  network 192.0.2.16 mask 255.255.255.240
+  network 192.0.2.32 mask 255.255.255.240
+  neighbor INET-CLIENTS route-reflector-client
+  neighbor INET-CLIENTS next-hop-self
+  neighbor INET-CLIENTS default-originate
+  neighbor 10.254.0.2 activate
+  neighbor 10.254.0.3 activate
+  neighbor 198.18.0.1 activate
+ exit-address-family
+!
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+ip ssh time-out 60
+ip ssh source-interface Loopback0
+ip ssh version 2
+!
+ip access-list standard ACL-GESTION
+ permit 10.254.0.0 0.0.0.255
+ permit 192.168.52.0 0.0.0.255
+ deny   any log
+!
+!
+ipv6 ioam timestamp
+!
+!
+!
+!
+!
+control-plane
+!
+privilege exec all level 5 show
+banner exec ^C
++==============================================================+
+|  Usted ha accedido al equipo: CLARO                          |
+|  Codigo de servicio: CS-CLA-CORE-0001                        |
+|  Toda actividad en esta sesion es registrada.                |
++==============================================================+
+^C
+banner login ^C
++==============================================================+
+|                                                              |
+|              ____  _         _     ____    ___               |
+|             / ___|| |       / \   |  _ \  / _ \              |
+|            | |    | |      / _ \  | |_) || | | |             |
+|            | |___ | |___  / ___ \ |  _ < | |_| |             |
+|             \____||_____|/_/   \_\|_| \_\ \___/              |
+|                                                              |
+|      C L A R O   -   R E D   D E   T R A N S P O R T E       |
+|                                                              |
+|                     CS: CS-CLA-CORE-0001                     |
+|                 Servicio: Core / Peering GTD                 |
++--------------------------------------------------------------+
+|        ACCESO RESTRINGIDO - SOLO PERSONAL AUTORIZADO         |
+|                                                              |
+|    Este equipo pertenece a la red de transporte de Claro.    |
+|      Todo acceso es registrado y monitoreado. El uso no      |
+|     autorizado sera sancionado conforme a la Ley 21.459.     |
+|          Si no esta autorizado, desconectese ahora.          |
++==============================================================+
+^C
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ access-class ACL-GESTION in
+ logging synchronous
+ transport input ssh
+ transport output ssh
+line vty 5 15
+ access-class ACL-GESTION in
+ logging synchronous
+ transport input ssh
+ transport output ssh
+!
+no scheduler allocate
+!
+end

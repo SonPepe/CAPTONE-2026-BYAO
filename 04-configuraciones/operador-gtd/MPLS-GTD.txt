@@ -1,0 +1,285 @@
+!
+version 15.9
+service timestamps debug datetime msec
+service timestamps log datetime msec
+service password-encryption
+!
+hostname MPLS-GTD
+!
+boot-start-marker
+boot-end-marker
+!
+!
+vrf definition BANCO
+ description Cliente Banco YAO
+ rd 10.255.0.3:100
+ !
+ address-family ipv4
+  route-target export 65000:100
+  route-target import 65000:100
+ exit-address-family
+!
+enable secret 9 $9$s.PoKTLTBM4FH9$yXbi9ReYstjJey.jyVpf3erOudRn0tX1gW2uVzI1.tA
+!
+aaa new-model
+!
+!
+aaa authentication login default local
+aaa authorization console
+aaa authorization exec default local 
+!
+!
+!
+!
+!
+aaa session-id common
+!
+!
+!
+mmi polling-interval 60
+no mmi auto-configure
+no mmi pvc
+mmi snmp-timeout 180
+!         
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain lookup
+ip domain name gtd.lab
+ip cef
+login block-for 120 attempts 5 within 60
+login on-failure log
+login on-success log
+no ipv6 cef
+!
+multilink bundle-name authenticated
+mpls label protocol ldp
+mpls ldp neighbor 10.255.0.2 password 7 0527021F06584A5B495741
+mpls ldp session protection
+no mpls ldp advertise-labels
+mpls ldp advertise-labels for LDP-LOOPBACKS
+!
+!
+!
+key chain ISIS-CORE
+ key 1
+  key-string 7 1430060F2F0B382E76786163
+!
+!
+username admin privilege 15 secret 9 $9$nQYknSYpT/vVHv$jLkPF5db37zdh3LcRE8B9MzBHWt/voIAy58B3760YAU
+username operaciones privilege 15 secret 9 $9$/zb3N5dTLLuqDv$CVaBe9J2IZ3Tsb9i5bTD2q36CAYpF3rKnlzISlXFRws
+username soporte privilege 5 secret 9 $9$YebhxMOJ7smSGf$ou/Xq8fwolK1I1UYlElvRzD6Kws3N0moEwI1G4jbk1w
+!
+redundancy
+!
+!
+! 
+!
+!
+!         
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ description RID-LDP-BGP
+ ip address 10.255.0.3 255.255.255.255
+!
+interface GigabitEthernet0/0
+ description CLIENTE | TIS-CORE-01 Gi0/0
+ no ip address
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/0.100
+ description CLIENTE BANCO | WAN MPLS Datacenter
+ encapsulation dot1Q 100
+ vrf forwarding BANCO
+ ip address 172.16.20.1 255.255.255.248
+!
+interface GigabitEthernet0/1
+ description CORE | GTD Gi0/2
+ ip address 10.100.0.6 255.255.255.252
+ ip router isis CORE
+ duplex auto
+ speed auto
+ media-type rj45
+ mpls ip
+ isis network point-to-point 
+ isis authentication mode md5
+ isis authentication key-chain ISIS-CORE
+!
+interface GigabitEthernet0/2
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/3
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/4
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/5
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/6
+ no ip address
+ shutdown 
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/7
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/8
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/9
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+router isis CORE
+ mpls ldp sync
+ net 49.0001.0102.5500.0003.00
+ is-type level-2-only
+ authentication mode md5 level-2
+ authentication key-chain ISIS-CORE level-2
+ metric-style wide
+ log-adjacency-changes
+ passive-interface Loopback0
+!
+router bgp 65000
+ bgp router-id 10.255.0.3
+ bgp log-neighbor-changes
+ no bgp default ipv4-unicast
+ neighbor 10.255.0.2 remote-as 65000
+ neighbor 10.255.0.2 description RR GTD
+ neighbor 10.255.0.2 password 7 072D265C691D1D5747405D
+ neighbor 10.255.0.2 update-source Loopback0
+ !
+ address-family ipv4
+ exit-address-family
+ !
+ address-family vpnv4
+  neighbor 10.255.0.2 activate
+  neighbor 10.255.0.2 send-community extended
+ exit-address-family
+ !
+ address-family ipv4 vrf BANCO
+  network 172.16.20.0 mask 255.255.255.248
+ exit-address-family
+!
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+ip ssh time-out 60
+ip ssh source-interface Loopback0
+ip ssh version 2
+!
+ip access-list standard ACL-GESTION
+ permit 10.255.0.0 0.0.0.255
+ permit 192.168.52.0 0.0.0.255
+ deny   any log
+ip access-list standard LDP-LOOPBACKS
+ permit 10.255.0.0 0.0.0.255
+!
+!
+ipv6 ioam timestamp
+!
+!
+mpls ldp router-id Loopback0 force
+!
+!
+!
+control-plane
+!
+privilege exec all level 5 show
+banner exec ^C
++==============================================================+
+|  Usted ha accedido al equipo: MPLS-GTD                       |
+|  Codigo de servicio: CS-GTD-MPLS-1002                        |
+|  Toda actividad en esta sesion es registrada.                |
++==============================================================+
+^C
+banner login ^C
++==============================================================+
+|                                                              |
+|                      ____  _____  ____                       |
+|                     / ___||_   _||  _ \                      |
+|                    | |  _   | |  | | | |                     |
+|                    | |_| |  | |  | |_| |                     |
+|                     \____|  |_|  |____/                      |
+|                                                              |
+|        G T D   -   R E D   D E   T R A N S P O R T E         |
+|                                                              |
+|                     CS: CS-GTD-MPLS-1002                     |
+|         Servicio: MPLS L3VPN Banco YAO - Datacenter          |
++--------------------------------------------------------------+
+|        ACCESO RESTRINGIDO - SOLO PERSONAL AUTORIZADO         |
+|                                                              |
+|     Este equipo pertenece a la red de transporte de GTD.     |
+|      Todo acceso es registrado y monitoreado. El uso no      |
+|     autorizado sera sancionado conforme a la Ley 21.459.     |
+|          Si no esta autorizado, desconectese ahora.          |
++==============================================================+
+^C
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ access-class ACL-GESTION in
+ logging synchronous
+ transport input ssh
+ transport output ssh
+line vty 5 15
+ access-class ACL-GESTION in
+ logging synchronous
+ transport input ssh
+ transport output ssh
+!
+no scheduler allocate
+!
+end
