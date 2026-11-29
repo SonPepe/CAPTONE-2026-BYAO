@@ -4,6 +4,8 @@
 |---|---|
 | [Informe-Final-Banco-YAO-SDWAN.pdf](Informe-Final-Banco-YAO-SDWAN.pdf) | PDF, para leer e imprimir |
 | [Informe-Final-Banco-YAO-SDWAN.docx](Informe-Final-Banco-YAO-SDWAN.docx) | Word, editable |
+| [Informe-Final-Banco-YAO-SDWAN-BN.pdf](Informe-Final-Banco-YAO-SDWAN-BN.pdf) | PDF para imprimir en blanco y negro (portada a color) |
+| [Informe-Final-Banco-YAO-SDWAN-BN.docx](Informe-Final-Banco-YAO-SDWAN-BN.docx) | Word de la versión en blanco y negro |
 
 Estructura del informe:
 
