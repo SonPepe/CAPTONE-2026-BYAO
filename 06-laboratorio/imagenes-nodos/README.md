@@ -15,4 +15,4 @@ EVE-NG reconoce el tipo de nodo por el prefijo de la carpeta (`fortinet-`, `vios
 /opt/unetlab/wrappers/unl_wrapper -a fixpermissions
 ```
 
-> Pendiente: confirmar los nombres exactos de las carpetas con `ls /opt/unetlab/addons/qemu/` en la máquina de EVE-NG.
+
