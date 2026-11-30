@@ -1,6 +1,6 @@
 # Imágenes de los nodos
 
-Las imágenes no se publican porque sus licencias no permiten redistribuirlas. Esta tabla indica qué imagen usa cada nodo y dónde se obtiene.
+https://drive.google.com/file/d/1HqUF5rAniQGf7DKwLPFM-Gy1OFqnmNkx/view?usp=sharing
 
 | Nodo | Imagen | Origen | Carpeta en EVE-NG |
 |---|---|---|---|
