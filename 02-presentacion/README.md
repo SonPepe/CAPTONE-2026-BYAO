@@ -4,4 +4,4 @@
 
 Si la versión final de la defensa cambia, reemplace este archivo manteniendo el mismo nombre para que los enlaces sigan funcionando.
 
-[topologia-flujo-trafico.mp4](topologia-flujo-trafico.mp4): animación de la maqueta con el flujo del tráfico por tipo (transacciones de caja, navegación, falla del enlace GTD y vista general).
+[topologia-flujo-trafico.mp4](topologia-flujo-trafico.mp4): animación de la maqueta con el underlay físico, los tres túneles IPsec con iBGP y el tráfico de Workstation-01 por colores: navegación por GTD y Claro, DNS por MPLS y sondas SLA por los tres túneles.
